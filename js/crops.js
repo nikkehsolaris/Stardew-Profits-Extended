@@ -1161,6 +1161,7 @@ var crops = {
       "pierre": 0,
       "joja": 0,
       "special": 1000,
+      "emporiumSve": 65,
       "specialLoc": "Travelling Cart",
       "specialUrl": "http://stardewvalleywiki.com/Travelling_Cart"
     },
@@ -1185,6 +1186,7 @@ var crops = {
       "pierre": 0,
       "joja": 0,
       "special": 1000,
+      "emporiumSve": 90,
       "specialLoc": "Travelling Cart",
       "specialUrl": "http://stardewvalleywiki.com/Travelling_Cart"
     },
@@ -1212,6 +1214,7 @@ var crops = {
       "pierre": 0,
       "joja": 0,
       "special": 1000,
+      "emporiumSve": 100,
       "specialLoc": "Travelling Cart",
       "specialUrl": "http://stardewvalleywiki.com/Travelling_Cart"
     },
@@ -1239,6 +1242,7 @@ var crops = {
       "pierre": 0,
       "joja": 0,
       "special": 1000,
+      "emporiumSve": 120,
       "specialLoc": "Travelling Cart",
       "specialUrl": "http://stardewvalleywiki.com/Travelling_Cart"
     },

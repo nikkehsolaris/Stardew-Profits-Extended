@@ -716,12 +716,18 @@ function fetchCrops() {
 		if (season.crops[i].mod && !options.mods[season.crops[i].mod])
 			continue;
 
-		// JojaMart and the Joja Emporium are not available once the Community Center is restored.
-		if (season.crops[i].jojaPathOnly && options.path == 2)
+		// Stardew Valley Expanded's Joja Emporium only opens after finishing the Joja path.
+		if (season.crops[i].jojaPathOnly && options.path != 1)
 			continue;
 
 		var crop = JSON.parse(JSON.stringify(season.crops[i]));
 		crop.seeds.joja = jojaPrice(crop);
+
+		// The Joja Emporium also sells wild seeds for much less than the Travelling Cart.
+		if (options.mods.sve && options.path == 1 && crop.seeds.emporiumSve) {
+			crop.seeds.special = crop.seeds.emporiumSve;
+			crop.seeds.specialLoc = "Joja Emporium in SVE";
+		}
 
 		if ((options.seeds.pierre && crop.seeds.pierre != 0) ||
 			(options.seeds.joja && crop.seeds.joja != 0) ||
