@@ -1026,10 +1026,10 @@ var crops = {
     "url": "http://stardewvalleywiki.com/Cranberries",
     "img": "cranberries.png",
     "seeds": {
-      "sell": 60,
+      "sell": 120,
       "pierre": 240,
       "joja": 300,
-      "jojaSve": 108,
+      "jojaSve": 216,
       "special": 0,
       "specialLoc": "",
       "specialUrl": ""
@@ -2267,6 +2267,7 @@ var crops = {
     "url": "https://stardew-valley-expanded.fandom.com/wiki/Joja_Veggie",
     "img": "jojaveggie.png",
     "mod": "sve",
+    "jojaPathOnly": true,
     "seeds": {
       "sell": 200,
       "pierre": 0,
@@ -2293,6 +2294,7 @@ var crops = {
     "url": "https://stardew-valley-expanded.fandom.com/wiki/Joja_Berry",
     "img": "jojaberry.png",
     "mod": "sve",
+    "jojaPathOnly": true,
     "seeds": {
       "sell": 1000,
       "pierre": 0,

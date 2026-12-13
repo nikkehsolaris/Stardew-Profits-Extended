@@ -289,6 +289,14 @@ td input[type="checkbox"]:disabled,
     border-color: #181818;
 }
 
+td input[type="checkbox"]:disabled::before{
+    background: #666666;
+}
+
+td input[type="checkbox"]:disabled + label{
+    color: #888888;
+}
+
 .tooltipTitle {
 	font: 1em sans-serif;
 	color: #eeeeee;

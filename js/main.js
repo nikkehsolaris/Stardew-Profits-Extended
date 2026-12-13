@@ -681,6 +681,29 @@ function perDay(value) {
 }
 
 /*
+ * Calculates what JojaMart charges for a crop's seeds, based on the story path and mods.
+ * @param crop The crop object, containing all the crop data.
+ * @return The price, or 0 if JojaMart doesn't sell the seeds.
+ */
+function jojaPrice(crop) {
+	// JojaMart closes for good once the Community Center is restored.
+	if (options.path == 2)
+		return 0;
+
+	// Stardew Valley Expanded sets its own prices, which are the same for members.
+	if (crop.mod == "sve")
+		return crop.seeds.joja;
+	if (options.mods.sve && crop.seeds.jojaSve)
+		return crop.seeds.jojaSve;
+
+	// Non-members pay 25% more, rounded down.
+	if (options.path == 1)
+		return Math.round(crop.seeds.joja / 1.25);
+
+	return crop.seeds.joja;
+}
+
+/*
  * Performs filtering on a season's crop list, saving the new list to the cropList array.
  * Crops of disabled mods are left out.
  */
@@ -693,11 +716,12 @@ function fetchCrops() {
 		if (season.crops[i].mod && !options.mods[season.crops[i].mod])
 			continue;
 
-		var crop = JSON.parse(JSON.stringify(season.crops[i]));
+		// JojaMart and the Joja Emporium are not available once the Community Center is restored.
+		if (season.crops[i].jojaPathOnly && options.path == 2)
+			continue;
 
-		// Stardew Valley Expanded changes what JojaMart charges for seeds.
-		if (options.mods.sve && crop.seeds.jojaSve)
-			crop.seeds.joja = crop.seeds.jojaSve;
+		var crop = JSON.parse(JSON.stringify(season.crops[i]));
+		crop.seeds.joja = jojaPrice(crop);
 
 		if ((options.seeds.pierre && crop.seeds.pierre != 0) ||
 			(options.seeds.joja && crop.seeds.joja != 0) ||
@@ -1807,6 +1831,9 @@ function updateData() {
 	options.seeds.joja = document.getElementById('check_seedsJoja').checked;
 	options.seeds.special = document.getElementById('check_seedsSpecial').checked;
 
+	options.path = parseInt(document.getElementById('select_path').value);
+	document.getElementById('check_seedsJoja').disabled = options.path == 2;
+
 	mods.forEach(function(mod) {
 		options.mods[mod.key] = document.getElementById('check_mod_' + mod.key).checked;
 	});
@@ -2054,6 +2081,10 @@ function optionsLoad() {
 
 	options.seeds.special = validBoolean(options.seeds.special);
 	document.getElementById('check_seedsSpecial').checked = options.seeds.special;
+
+	// Links saved before the story path could be chosen don't include it.
+	options.path = validIntRange(0, 2, options.path || 0);
+	document.getElementById('select_path').value = options.path;
 
 	// Links saved before mods could be toggled don't list them, so those mods stay enabled.
 	options.mods = options.mods || {};

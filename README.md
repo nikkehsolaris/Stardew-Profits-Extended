@@ -16,6 +16,8 @@ Mod | Version the crop data comes from
 
 Every mod can be turned on or off above the options. While Stardew Valley Expanded is on, Joja seeds use the prices set by that mod.
 
+The Story Path option sets whether the player is undecided, a Joja member or has restored the Community Center, which changes the price and availability of Joja seeds.
+
 # Usage
 The tool is split up to two sections: graph box and options box. The options box lets the user quickly change the parameters which are then reflected on the graph.
 

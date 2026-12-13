@@ -23,6 +23,7 @@ var options = {
 		"joja": true,
 		"special": true
 	},
+	"path": 0, // Story path: 0 = undecided, 1 = Joja member, 2 = Community Center restored
 	"mods": {
 		"sve": true,
 		"eastscarp": true,
