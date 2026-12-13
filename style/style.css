@@ -303,6 +303,12 @@ td input[type="checkbox"]:disabled + label{
 	margin: 0px;
 }
 
+.tooltipMod {
+	font: 0.8em sans-serif;
+	color: #aaaaaa;
+	margin: 2px 0px 6px 0px;
+}
+
 .tooltipTitleExtra {
 	font: 1em sans-serif;
 	color: #eeeeee;

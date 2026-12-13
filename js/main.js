@@ -704,6 +704,19 @@ function jojaPrice(crop) {
 }
 
 /*
+ * Finds the name of the mod that adds a crop.
+ * @param crop The crop object, containing all the crop data.
+ * @return The mod's name, or "Base game" if the crop isn't from a mod.
+ */
+function modName(crop) {
+	for (var i = 0; i < mods.length; i++) {
+		if (mods[i].key == crop.mod)
+			return mods[i].name;
+	}
+	return "Base game";
+}
+
+/*
  * Performs filtering on a season's crop list, saving the new list to the cropList array.
  * Crops of disabled mods are left out.
  */
@@ -1098,6 +1111,7 @@ function renderGraph() {
 				tooltip.style("visibility", "visible");
 
 				tooltip.append("h3").attr("class", "tooltipTitle").text(d.name);
+				tooltip.append("div").attr("class", "tooltipMod").text(modName(d));
 
 				var tooltipTable = tooltip.append("table")
 					.attr("class", "tooltipTable")
