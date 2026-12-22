@@ -2685,7 +2685,7 @@ var crops = {
     "mod": "sve",
     "seeds": {
       "sell": 75,
-      "pierre": 75,
+      "pierre": 150,
       "joja": 135,
       "special": 0,
       "specialLoc": "",
@@ -2711,7 +2711,7 @@ var crops = {
     "mod": "sve",
     "seeds": {
       "sell": 30,
-      "pierre": 30,
+      "pierre": 60,
       "joja": 54,
       "special": 0,
       "specialLoc": "",
@@ -2737,7 +2737,7 @@ var crops = {
     "mod": "sve",
     "seeds": {
       "sell": 45,
-      "pierre": 45,
+      "pierre": 90,
       "joja": 81,
       "special": 0,
       "specialLoc": "",
